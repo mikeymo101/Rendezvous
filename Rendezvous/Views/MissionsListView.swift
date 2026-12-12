@@ -47,7 +47,13 @@ private struct MissionRow: View {
                     .foregroundColor(Theme.partner)
             }
 
-            Text(mission.title).font(.headline)
+            Text(mission.title.uppercased()).font(Theme.display(22))
+
+            if mission.status == .active {
+                Text(mission.stepLabel)
+                    .font(.caption2.weight(.heavy))
+                    .foregroundColor(mission.pickedUp ? Theme.waypoint : Theme.pickup)
+            }
 
             if !mission.details.isEmpty {
                 Text(mission.details)
@@ -72,6 +78,13 @@ private struct MissionRow: View {
 
             HStack(spacing: 12) {
                 switch mission.status {
+                case .active where mission.isOnPickupLeg:
+                    Button("Picked Up") {
+                        appState.reachCurrentTarget(missionID: mission.id)
+                    }
+                    .buttonStyle(.borderedProminent)
+                    .tint(Theme.pickup)
+                    .foregroundColor(.black)
                 case .active:
                     if mission.requiresPhotoProof {
                         PhotosPicker(selection: $pickedPhoto, matching: .images) {
@@ -83,7 +96,7 @@ private struct MissionRow: View {
                         .foregroundColor(.black)
                     } else {
                         Button("Mark Arrived") {
-                            appState.submitMissionProof(missionID: mission.id, imageData: nil)
+                            appState.reachCurrentTarget(missionID: mission.id)
                         }
                         .buttonStyle(.borderedProminent)
                         .tint(Theme.waypoint)

@@ -13,9 +13,12 @@ final class AppState: ObservableObject {
     @Published var missions: [Mission]
     @Published var rewards: [RewardItem]
     @Published var lastBannerMessage: String?
+    @Published var celebration: Celebration?
 
     private var expirationTimer: AnyCancellable?
     private var partnerSimTimer: AnyCancellable?
+    /// Location updates fire repeatedly while inside a radius; only react once per mission leg.
+    private var handledArrivals: Set<String> = []
 
     // Downtown Denver: matches the default Simulator location set in the README.
     static let demoOrigin = CLLocationCoordinate2D(latitude: 39.7392, longitude: -104.9903)
@@ -34,7 +37,7 @@ final class AppState: ObservableObject {
             Mission(
                 id: UUID().uuidString,
                 title: "Supply Drop: Iced Matcha",
-                details: "Grab an iced matcha latte before the timer hits zero.",
+                details: "Grab an iced matcha latte, then bring it to me before the timer hits zero.",
                 latitude: 39.7405,
                 longitude: -104.9890,
                 radiusMeters: 120,
@@ -44,12 +47,14 @@ final class AppState: ObservableObject {
                 requiresPhotoProof: true,
                 status: .active,
                 proofImageData: nil,
-                createdAt: now
+                createdAt: now,
+                meetLatitude: 39.7445,
+                meetLongitude: -104.9850
             ),
             Mission(
                 id: UUID().uuidString,
                 title: "Sunset Rendezvous",
-                details: "Meet me at the park overlook. Phones away for 20 minutes.",
+                details: "Grab sunflowers from the market. Phones away for 20 minutes once you're there.",
                 latitude: 39.7470,
                 longitude: -104.9780,
                 radiusMeters: 150,
@@ -85,7 +90,8 @@ final class AppState: ObservableObject {
     func createMission(
         title: String,
         details: String,
-        coordinate: CLLocationCoordinate2D,
+        pickup: CLLocationCoordinate2D,
+        meet: CLLocationCoordinate2D?,
         durationMinutes: Int?,
         heartReward: Int,
         directRewardText: String?,
@@ -95,8 +101,8 @@ final class AppState: ObservableObject {
             id: UUID().uuidString,
             title: title,
             details: details,
-            latitude: coordinate.latitude,
-            longitude: coordinate.longitude,
+            latitude: pickup.latitude,
+            longitude: pickup.longitude,
             radiusMeters: 120,
             expiresAt: durationMinutes.map { Date().addingTimeInterval(TimeInterval($0 * 60)) },
             heartReward: heartReward,
@@ -104,11 +110,40 @@ final class AppState: ObservableObject {
             requiresPhotoProof: requiresPhotoProof,
             status: .active,
             proofImageData: nil,
-            createdAt: Date()
+            createdAt: Date(),
+            meetLatitude: meet?.latitude,
+            meetLongitude: meet?.longitude
         )
         missions.insert(mission, at: 0)
-        lastBannerMessage = "MISSION SENT: \(mission.title)"
+        lastBannerMessage = "Go to the pickup for \(mission.title)."
         // SYNC: insert mission row for coupleCode
+    }
+
+    /// Called by the geofence or the "Picked Up" / "Mark Arrived" buttons.
+    func reachCurrentTarget(missionID: String) {
+        guard let idx = missions.firstIndex(where: { $0.id == missionID }),
+              missions[idx].status == .active else { return }
+
+        if missions[idx].isOnPickupLeg {
+            missions[idx].pickedUp = true
+            lastBannerMessage = "Got it. Now head to the meet spot."
+            // SYNC: update mission
+            return
+        }
+
+        if missions[idx].requiresPhotoProof {
+            lastBannerMessage = "You're here. Snap your proof photo."
+        } else {
+            submitMissionProof(missionID: missionID, imageData: nil)
+        }
+    }
+
+    func handleArrival(missionID: String) {
+        guard let mission = missions.first(where: { $0.id == missionID }) else { return }
+        let key = "\(missionID)-\(mission.pickedUp)"
+        guard !handledArrivals.contains(key) else { return }
+        handledArrivals.insert(key)
+        reachCurrentTarget(missionID: missionID)
     }
 
     func submitMissionProof(missionID: String, imageData: Data?) {
@@ -116,19 +151,8 @@ final class AppState: ObservableObject {
               missions[idx].status == .active else { return }
         missions[idx].proofImageData = imageData
         missions[idx].status = .pendingApproval
-        lastBannerMessage = "PROOF SENT. Waiting for approval."
+        lastBannerMessage = "Proof sent. Waiting for approval."
         // SYNC: update mission + push notification to partner
-    }
-
-    /// Geofence hit. Photo missions still need a photo; arrival-only missions complete the step.
-    func handleArrival(missionID: String) {
-        guard let mission = missions.first(where: { $0.id == missionID }),
-              mission.status == .active else { return }
-        if mission.requiresPhotoProof {
-            lastBannerMessage = "YOU'RE HERE. Snap your proof photo."
-        } else {
-            submitMissionProof(missionID: missionID, imageData: nil)
-        }
     }
 
     func approveMission(missionID: String) {
@@ -136,7 +160,7 @@ final class AppState: ObservableObject {
               missions[idx].status == .pendingApproval else { return }
         missions[idx].status = .completed
         heartsBalance += missions[idx].heartReward
-        lastBannerMessage = "MISSION COMPLETE! +\(missions[idx].heartReward) ❤️"
+        celebration = Celebration(title: "MISSION COMPLETE", subtitle: "+\(missions[idx].heartReward) ❤️")
         // SYNC: update mission + heartsBalance
     }
 
@@ -153,7 +177,7 @@ final class AppState: ObservableObject {
               let idx = rewards.firstIndex(where: { $0.id == reward.id }) else { return false }
         heartsBalance -= reward.heartCost
         rewards[idx].redeemedCount += 1
-        lastBannerMessage = "REDEEMED: \(reward.title)"
+        celebration = Celebration(title: "REWARD UNLOCKED", subtitle: reward.title)
         // SYNC: redemption row + notify partner
         return true
     }
@@ -181,6 +205,7 @@ final class AppState: ObservableObject {
                 for idx in self.missions.indices
                 where self.missions[idx].status == .active && (self.missions[idx].expiresAt.map { $0 <= now } ?? false) {
                     self.missions[idx].status = .expired
+                    self.celebration = Celebration(title: "MISSION FAILED", subtitle: "Time's up")
                 }
             }
     }
@@ -191,7 +216,7 @@ final class AppState: ObservableObject {
             .autoconnect()
             .sink { [weak self] _ in
                 guard let self, self.partner.isSharingLocation else { return }
-                let target = self.activeMission?.coordinate ?? Self.demoOrigin
+                let target = self.activeMission?.currentTarget ?? Self.demoOrigin
                 let dLat = target.latitude - self.partner.latitude
                 let dLon = target.longitude - self.partner.longitude
                 // ~4% of the remaining distance per tick, plus a little jitter so it looks like walking.

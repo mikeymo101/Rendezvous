@@ -47,10 +47,38 @@ struct Mission: Identifiable, Codable, Equatable {
     var status: MissionStatus
     var proofImageData: Data?
     var createdAt: Date
+    /// Optional second stop. `latitude`/`longitude` above is always the (required) pickup.
+    var meetLatitude: Double? = nil
+    var meetLongitude: Double? = nil
+    var pickedUp: Bool = false
 
-    var coordinate: CLLocationCoordinate2D {
+    var pickupCoordinate: CLLocationCoordinate2D {
         CLLocationCoordinate2D(latitude: latitude, longitude: longitude)
     }
+
+    var meetCoordinate: CLLocationCoordinate2D? {
+        guard let meetLatitude, let meetLongitude else { return nil }
+        return CLLocationCoordinate2D(latitude: meetLatitude, longitude: meetLongitude)
+    }
+
+    /// Where the player should be heading right now.
+    var currentTarget: CLLocationCoordinate2D {
+        pickedUp ? (meetCoordinate ?? pickupCoordinate) : pickupCoordinate
+    }
+
+    /// True while there is still a pickup to make before heading to the meet spot.
+    var isOnPickupLeg: Bool { meetCoordinate != nil && !pickedUp }
+
+    var stepLabel: String {
+        guard meetCoordinate != nil else { return "PICK UP" }
+        return pickedUp ? "STEP 2 · MEET UP" : "STEP 1 · PICK UP"
+    }
+}
+
+struct Celebration: Equatable {
+    let id = UUID()
+    let title: String
+    let subtitle: String
 }
 
 struct RewardItem: Identifiable, Codable, Equatable {

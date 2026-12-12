@@ -41,7 +41,7 @@ final class LocationManager: NSObject, ObservableObject, CLLocationManagerDelega
         guard CLLocationManager.isMonitoringAvailable(for: CLCircularRegion.self) else { return }
         for mission in monitoredMissions.prefix(15) {
             let region = CLCircularRegion(
-                center: mission.coordinate,
+                center: mission.currentTarget,
                 radius: min(mission.radiusMeters, manager.maximumRegionMonitoringDistance),
                 identifier: mission.id
             )
@@ -74,7 +74,7 @@ final class LocationManager: NSObject, ObservableObject, CLLocationManagerDelega
         currentLocation = latest
 
         for mission in monitoredMissions {
-            let target = CLLocation(latitude: mission.coordinate.latitude, longitude: mission.coordinate.longitude)
+            let target = CLLocation(latitude: mission.currentTarget.latitude, longitude: mission.currentTarget.longitude)
             if latest.distance(from: target) <= mission.radiusMeters {
                 arrivedMissionID = mission.id
             }

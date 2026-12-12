@@ -67,7 +67,7 @@ struct RewardsVaultView: View {
                     .padding(.vertical, 4)
                 }
             }
-            .navigationTitle("Rewards Vault (\(appState.heartsBalance) ❤️)")
+            .navigationTitle("Rewards (\(appState.heartsBalance) ❤️)")
             .toolbar {
                 ToolbarItem(placement: .primaryAction) {
                     Button {

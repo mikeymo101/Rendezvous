@@ -15,10 +15,14 @@ Runs fully on one phone/Simulator with a simulated partner ("Sam") who walks tow
 | Works now | Not yet |
 |---|---|
 | Dark radar map (Apple Maps), partner blip, waypoint pins | Real partner pairing and sync between two phones |
-| Create missions: pin, timer, heart reward, photo or arrival proof | Sign-in |
+| Two-stop missions: required **pickup** pin, optional **meet** pin, dotted route, step 1 → step 2 | Sign-in |
+| Timer, heart reward, bonus reward, photo or arrival proof | |
 | Arrival check (geofence) and photo proof | App Store build |
-| Approve missions, earn hearts, redeem rewards | |
+| Approve missions, earn hearts, redeem rewards, full-screen "Mission Complete" moment | |
 | Lock Screen / Dynamic Island countdown (Live Activity) | |
+
+## Look
+Neon-sunset crime-game HUD: heavy condensed italic headlines, outlined on-map text, subtitle-style briefings. A tribute to the genre; no Rockstar/GTA names, fonts or art.
 
 ## Run it
 Needs Xcode 16+ and [xcodegen](https://github.com/yonaskolb/XcodeGen) (`brew install xcodegen`).

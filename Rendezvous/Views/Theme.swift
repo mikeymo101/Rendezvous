@@ -1,10 +1,35 @@
 import SwiftUI
 
-/// One place for the neon palette so the radar, lists and widget stay consistent.
+/// Neon-sunset crime-game palette. One place so radar, lists and widget stay consistent.
 enum Theme {
-    static let waypoint = Color(red: 1.0, green: 0.82, blue: 0.2)   // amber
-    static let partner = Color(red: 1.0, green: 0.27, blue: 0.55)   // hot pink
-    static let accent = Color(red: 0.36, green: 0.9, blue: 0.85)    // teal
+    static let waypoint = Color(red: 1.0, green: 0.82, blue: 0.2)    // amber: meet spot, primary actions
+    static let pickup = Color(red: 0.2, green: 0.95, blue: 0.55)     // green: pickup spot
+    static let partner = Color(red: 1.0, green: 0.18, blue: 0.53)    // hot pink
+    static let accent = Color(red: 0.18, green: 0.89, blue: 0.9)     // teal
+    static let sunsetOrange = Color(red: 1.0, green: 0.54, blue: 0.24)
+    static let sunsetPurple = Color(red: 0.48, green: 0.17, blue: 0.75)
     static let danger = Color(red: 1.0, green: 0.3, blue: 0.3)
     static let success = Color(red: 0.3, green: 0.9, blue: 0.5)
+
+    static let sunset = LinearGradient(
+        colors: [sunsetPurple, partner, sunsetOrange],
+        startPoint: .leading,
+        endPoint: .trailing
+    )
+
+    /// Heavy, condensed italic: the "game HUD" headline voice.
+    static func display(_ size: CGFloat) -> Font {
+        .system(size: size, weight: .black).width(.condensed).italic()
+    }
+}
+
+extension View {
+    /// Hard black outline, like on-screen game text, so it reads over any map.
+    func hudOutline() -> some View {
+        self
+            .shadow(color: .black, radius: 0, x: 1.5, y: 1.5)
+            .shadow(color: .black, radius: 0, x: -1.5, y: -1.5)
+            .shadow(color: .black, radius: 0, x: 1.5, y: -1.5)
+            .shadow(color: .black, radius: 0, x: -1.5, y: 1.5)
+    }
 }

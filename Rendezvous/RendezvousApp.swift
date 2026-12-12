@@ -5,6 +5,22 @@ struct RendezvousApp: App {
     @StateObject private var appState = AppState()
     @StateObject private var locationManager = LocationManager()
 
+    init() {
+        // Large nav titles in the same heavy condensed voice as the HUD.
+        let appearance = UINavigationBarAppearance()
+        appearance.configureWithTransparentBackground()
+        appearance.largeTitleTextAttributes = [
+            .font: UIFont.systemFont(ofSize: 40, weight: .black, width: .condensed),
+            .foregroundColor: UIColor(Theme.waypoint)
+        ]
+        appearance.titleTextAttributes = [
+            .font: UIFont.systemFont(ofSize: 18, weight: .heavy, width: .condensed),
+            .foregroundColor: UIColor.white
+        ]
+        UINavigationBar.appearance().standardAppearance = appearance
+        UINavigationBar.appearance().scrollEdgeAppearance = appearance
+    }
+
     var body: some Scene {
         WindowGroup {
             ContentView()
