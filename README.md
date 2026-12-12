@@ -5,6 +5,10 @@
 ## Why it exists
 A playful way for couples to send each other on small real-world quests (coffee runs, sunset meetups, date nights) with a game-style radar and rewards.
 
+| Radar | Missions | Rewards | Couple |
+|---|---|---|---|
+| ![](docs/screenshots/radar.png) | ![](docs/screenshots/missions.png) | ![](docs/screenshots/rewards.png) | ![](docs/screenshots/couple.png) |
+
 ## Status (v1, demo mode)
 Runs fully on one phone/Simulator with a simulated partner ("Sam") who walks toward the current objective. No backend yet.
 
@@ -14,6 +18,7 @@ Runs fully on one phone/Simulator with a simulated partner ("Sam") who walks tow
 | Create missions: pin, timer, heart reward, photo or arrival proof | Sign-in |
 | Arrival check (geofence) and photo proof | App Store build |
 | Approve missions, earn hearts, redeem rewards | |
+| Lock Screen / Dynamic Island countdown (Live Activity) | |
 
 ## Run it
 Needs Xcode 16+ and [xcodegen](https://github.com/yonaskolb/XcodeGen) (`brew install xcodegen`).
@@ -25,9 +30,14 @@ open Rendezvous.xcodeproj
 ```
 Pick an iPhone simulator and press Run. In the Simulator, set **Features → Location → Custom Location** to `39.7392, -104.9903` (Denver) so the demo partner and missions are nearby.
 
+Tip: launch with `-tab 1` (Missions), `-tab 2` (Rewards) or `-tab 3` (Couple) to open a specific tab.
+
+The Live Activity starts when the app has an active timed mission. Background the app to see it in the Dynamic Island (shows reliably on a real iPhone; the Simulator often hides it from screenshots).
+
 ## Layout
 | Folder | What |
 |---|---|
 | `Rendezvous/` | App: models, `AppState` (all logic, `// SYNC:` marks backend hooks), views |
-| `Shared/` | Code shared between the app and the Live Activity widget |
+| `RendezvousWidget/` | Live Activity UI (Lock Screen + Dynamic Island) |
+| `Shared/` | `MissionAttributes`, shared by app and widget |
 | `project.yml` | xcodegen spec; the `.xcodeproj` is generated from it |
