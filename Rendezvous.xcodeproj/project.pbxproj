@@ -1,0 +1,387 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 77;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		171B39691507AFC6F0DDB25E /* CreateMissionView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2E3861608E526A44243527A2 /* CreateMissionView.swift */; };
+		209E6C816C56E804E2F6634A /* Theme.swift in Sources */ = {isa = PBXBuildFile; fileRef = 54678437B0C274417FB811B8 /* Theme.swift */; };
+		2D539ADF480990CBD3CF3AA5 /* PairingSettingsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 867392F7E2456206E5A15A4C /* PairingSettingsView.swift */; };
+		2E301984FF46F812F0A48569 /* MissionsListView.swift in Sources */ = {isa = PBXBuildFile; fileRef = CCD79A2BB479673A6CAD6435 /* MissionsListView.swift */; };
+		38BA28617580ED75CC6B6777 /* RendezvousApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = BDC7B652480EA5FC6483AF90 /* RendezvousApp.swift */; };
+		5082BE07EE5BFAA7C4D5653A /* ContentView.swift in Sources */ = {isa = PBXBuildFile; fileRef = F0329205E973AE2C398469C9 /* ContentView.swift */; };
+		5111350605CCA78F1D4AFB6A /* MissionLiveActivity.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2E5E962782594F2D2B2920CE /* MissionLiveActivity.swift */; };
+		53FE43AC3CDA094BCFF0FAF3 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 53693D5DDED88C2CC3D7F54B /* Assets.xcassets */; };
+		5450DEE504BB267730919BFB /* AppState.swift in Sources */ = {isa = PBXBuildFile; fileRef = 077680F290A800CB79C60E0C /* AppState.swift */; };
+		7B214D638E35D57BBAAA1967 /* LocationManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = 37EE19E6966E0F2A9E6F3DC3 /* LocationManager.swift */; };
+		9128143F5F2616B2B459C521 /* RadarMapView.swift in Sources */ = {isa = PBXBuildFile; fileRef = BA46D8CA1AE5AA28E99E37DC /* RadarMapView.swift */; };
+		975F2DED2038947A37A41E02 /* RewardsVaultView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 48F765A1AABAC7C69BFB30DD /* RewardsVaultView.swift */; };
+		EF812676BE6C33425F76373A /* Models.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0DC9A03234F9C5C358C8F322 /* Models.swift */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXFileReference section */
+		077680F290A800CB79C60E0C /* AppState.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppState.swift; sourceTree = "<group>"; };
+		0DC9A03234F9C5C358C8F322 /* Models.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Models.swift; sourceTree = "<group>"; };
+		2E3861608E526A44243527A2 /* CreateMissionView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CreateMissionView.swift; sourceTree = "<group>"; };
+		2E5E962782594F2D2B2920CE /* MissionLiveActivity.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MissionLiveActivity.swift; sourceTree = "<group>"; };
+		37EE19E6966E0F2A9E6F3DC3 /* LocationManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LocationManager.swift; sourceTree = "<group>"; };
+		48F765A1AABAC7C69BFB30DD /* RewardsVaultView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RewardsVaultView.swift; sourceTree = "<group>"; };
+		53693D5DDED88C2CC3D7F54B /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
+		54678437B0C274417FB811B8 /* Theme.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Theme.swift; sourceTree = "<group>"; };
+		77679E21362E4956ACCC824D /* Rendezvous.app */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.application; path = Rendezvous.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		867392F7E2456206E5A15A4C /* PairingSettingsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PairingSettingsView.swift; sourceTree = "<group>"; };
+		BA46D8CA1AE5AA28E99E37DC /* RadarMapView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RadarMapView.swift; sourceTree = "<group>"; };
+		BDC7B652480EA5FC6483AF90 /* RendezvousApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RendezvousApp.swift; sourceTree = "<group>"; };
+		C1FC3C5FF349AEF423F585CB /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist; path = Info.plist; sourceTree = "<group>"; };
+		CCD79A2BB479673A6CAD6435 /* MissionsListView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MissionsListView.swift; sourceTree = "<group>"; };
+		F0329205E973AE2C398469C9 /* ContentView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ContentView.swift; sourceTree = "<group>"; };
+/* End PBXFileReference section */
+
+/* Begin PBXGroup section */
+		2AEBF8D25FF8A49AB857874E = {
+			isa = PBXGroup;
+			children = (
+				E8DC1CE41B9ACDFDFC4C9074 /* Rendezvous */,
+				73757C3E8F8846DBE3C29910 /* Shared */,
+				C0A00C8C7B0D7BB0FEAFC185 /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+		3E9530C41868C8C7D6C1F918 /* Views */ = {
+			isa = PBXGroup;
+			children = (
+				F0329205E973AE2C398469C9 /* ContentView.swift */,
+				2E3861608E526A44243527A2 /* CreateMissionView.swift */,
+				CCD79A2BB479673A6CAD6435 /* MissionsListView.swift */,
+				867392F7E2456206E5A15A4C /* PairingSettingsView.swift */,
+				BA46D8CA1AE5AA28E99E37DC /* RadarMapView.swift */,
+				48F765A1AABAC7C69BFB30DD /* RewardsVaultView.swift */,
+				54678437B0C274417FB811B8 /* Theme.swift */,
+			);
+			path = Views;
+			sourceTree = "<group>";
+		};
+		69052E382E4FF44612BC8C97 /* Models */ = {
+			isa = PBXGroup;
+			children = (
+				0DC9A03234F9C5C358C8F322 /* Models.swift */,
+			);
+			path = Models;
+			sourceTree = "<group>";
+		};
+		73757C3E8F8846DBE3C29910 /* Shared */ = {
+			isa = PBXGroup;
+			children = (
+				2E5E962782594F2D2B2920CE /* MissionLiveActivity.swift */,
+			);
+			path = Shared;
+			sourceTree = "<group>";
+		};
+		C0A00C8C7B0D7BB0FEAFC185 /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				77679E21362E4956ACCC824D /* Rendezvous.app */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+		E6E4EFE0D6E8C43FE4D29841 /* Services */ = {
+			isa = PBXGroup;
+			children = (
+				077680F290A800CB79C60E0C /* AppState.swift */,
+				37EE19E6966E0F2A9E6F3DC3 /* LocationManager.swift */,
+			);
+			path = Services;
+			sourceTree = "<group>";
+		};
+		E8DC1CE41B9ACDFDFC4C9074 /* Rendezvous */ = {
+			isa = PBXGroup;
+			children = (
+				53693D5DDED88C2CC3D7F54B /* Assets.xcassets */,
+				C1FC3C5FF349AEF423F585CB /* Info.plist */,
+				BDC7B652480EA5FC6483AF90 /* RendezvousApp.swift */,
+				69052E382E4FF44612BC8C97 /* Models */,
+				E6E4EFE0D6E8C43FE4D29841 /* Services */,
+				3E9530C41868C8C7D6C1F918 /* Views */,
+			);
+			path = Rendezvous;
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		B7A13E2BFD57B93C8BF17B29 /* Rendezvous */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = E230EBF05BAE409A0D5D0F92 /* Build configuration list for PBXNativeTarget "Rendezvous" */;
+			buildPhases = (
+				44E0FC9EBE40E54DEEC4282A /* Sources */,
+				4DB18C8BF5D43687B05352CB /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = Rendezvous;
+			packageProductDependencies = (
+			);
+			productName = Rendezvous;
+			productReference = 77679E21362E4956ACCC824D /* Rendezvous.app */;
+			productType = "com.apple.product-type.application";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		EA4E037CB76E9600845D4C7D /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = YES;
+				LastUpgradeCheck = 1430;
+				TargetAttributes = {
+					B7A13E2BFD57B93C8BF17B29 = {
+						DevelopmentTeam = "";
+						ProvisioningStyle = Automatic;
+					};
+				};
+			};
+			buildConfigurationList = 2E118035B32464E96AC42623 /* Build configuration list for PBXProject "Rendezvous" */;
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				Base,
+				en,
+			);
+			mainGroup = 2AEBF8D25FF8A49AB857874E;
+			minimizedProjectReferenceProxies = 1;
+			preferredProjectObjectVersion = 77;
+			productRefGroup = C0A00C8C7B0D7BB0FEAFC185 /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				B7A13E2BFD57B93C8BF17B29 /* Rendezvous */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		4DB18C8BF5D43687B05352CB /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				53FE43AC3CDA094BCFF0FAF3 /* Assets.xcassets in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		44E0FC9EBE40E54DEEC4282A /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				5450DEE504BB267730919BFB /* AppState.swift in Sources */,
+				5082BE07EE5BFAA7C4D5653A /* ContentView.swift in Sources */,
+				171B39691507AFC6F0DDB25E /* CreateMissionView.swift in Sources */,
+				7B214D638E35D57BBAAA1967 /* LocationManager.swift in Sources */,
+				5111350605CCA78F1D4AFB6A /* MissionLiveActivity.swift in Sources */,
+				2E301984FF46F812F0A48569 /* MissionsListView.swift in Sources */,
+				EF812676BE6C33425F76373A /* Models.swift in Sources */,
+				2D539ADF480990CBD3CF3AA5 /* PairingSettingsView.swift in Sources */,
+				9128143F5F2616B2B459C521 /* RadarMapView.swift in Sources */,
+				38BA28617580ED75CC6B6777 /* RendezvousApp.swift in Sources */,
+				975F2DED2038947A37A41E02 /* RewardsVaultView.swift in Sources */,
+				209E6C816C56E804E2F6634A /* Theme.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin XCBuildConfiguration section */
+		17BFE6DB33299933405E48AC /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				CODE_SIGN_STYLE = Automatic;
+				COPY_PHASE_STRIP = NO;
+				CURRENT_PROJECT_VERSION = 1;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				DEVELOPMENT_TEAM = "";
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_TESTABILITY = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_DYNAMIC_NO_PIC = NO;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				GCC_PREPROCESSOR_DEFINITIONS = (
+					"$(inherited)",
+					"DEBUG=1",
+				);
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				MARKETING_VERSION = 0.1.0;
+				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
+				MTL_FAST_MATH = YES;
+				ONLY_ACTIVE_ARCH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+				SWIFT_VERSION = 5.0;
+			};
+			name = Debug;
+		};
+		50F20902425A88738D8B2E0C /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_IDENTITY = "iPhone Developer";
+				INFOPLIST_FILE = Rendezvous/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.mikeymo101.rendezvous;
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = 1;
+			};
+			name = Release;
+		};
+		5AD82EBA82EE8326DC1A9975 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_IDENTITY = "iPhone Developer";
+				INFOPLIST_FILE = Rendezvous/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.mikeymo101.rendezvous;
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = 1;
+			};
+			name = Debug;
+		};
+		CB63426EFF3D592E1D45A75B /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				CODE_SIGN_STYLE = Automatic;
+				COPY_PHASE_STRIP = NO;
+				CURRENT_PROJECT_VERSION = 1;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				DEVELOPMENT_TEAM = "";
+				ENABLE_NS_ASSERTIONS = NO;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				MARKETING_VERSION = 0.1.0;
+				MTL_ENABLE_DEBUG_INFO = NO;
+				MTL_FAST_MATH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				SWIFT_COMPILATION_MODE = wholemodule;
+				SWIFT_OPTIMIZATION_LEVEL = "-O";
+				SWIFT_VERSION = 5.0;
+			};
+			name = Release;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		2E118035B32464E96AC42623 /* Build configuration list for PBXProject "Rendezvous" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				17BFE6DB33299933405E48AC /* Debug */,
+				CB63426EFF3D592E1D45A75B /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		E230EBF05BAE409A0D5D0F92 /* Build configuration list for PBXNativeTarget "Rendezvous" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				5AD82EBA82EE8326DC1A9975 /* Debug */,
+				50F20902425A88738D8B2E0C /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+/* End XCConfigurationList section */
+	};
+	rootObject = EA4E037CB76E9600845D4C7D /* Project object */;
+}

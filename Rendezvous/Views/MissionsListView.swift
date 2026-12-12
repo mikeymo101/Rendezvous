@@ -1,0 +1,141 @@
+import SwiftUI
+import PhotosUI
+
+struct MissionsListView: View {
+    @EnvironmentObject var appState: AppState
+
+    var body: some View {
+        NavigationStack {
+            List {
+                if appState.missions.isEmpty {
+                    Text("No missions yet. Drop a pin on the Radar to send one.")
+                        .foregroundColor(.secondary)
+                }
+                ForEach(appState.missions) { mission in
+                    MissionRow(mission: mission)
+                }
+            }
+            .navigationTitle("Missions")
+        }
+    }
+}
+
+/// Each row owns its own photo picker state, so a proof photo always lands on the right mission.
+private struct MissionRow: View {
+    @EnvironmentObject var appState: AppState
+    let mission: Mission
+    @State private var pickedPhoto: PhotosPickerItem?
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: 8) {
+            HStack {
+                Text(mission.status.label)
+                    .font(.caption2.bold())
+                    .padding(.horizontal, 8)
+                    .padding(.vertical, 3)
+                    .background(statusColor.opacity(0.2))
+                    .foregroundColor(statusColor)
+                    .cornerRadius(6)
+                if let expiresAt = mission.expiresAt, mission.status == .active {
+                    Text(timerInterval: Date()...max(Date(), expiresAt), countsDown: true)
+                        .font(.caption.monospacedDigit().bold())
+                        .foregroundColor(Theme.danger)
+                }
+                Spacer()
+                Text("+\(mission.heartReward) ❤️")
+                    .font(.subheadline.bold())
+                    .foregroundColor(Theme.partner)
+            }
+
+            Text(mission.title).font(.headline)
+
+            if !mission.details.isEmpty {
+                Text(mission.details)
+                    .font(.subheadline)
+                    .foregroundColor(.secondary)
+            }
+
+            if let direct = mission.directRewardText {
+                Text("Unlocks: \(direct)")
+                    .font(.caption.bold())
+                    .foregroundColor(Theme.waypoint)
+            }
+
+            if let data = mission.proofImageData, let image = UIImage(data: data) {
+                Image(uiImage: image)
+                    .resizable()
+                    .scaledToFill()
+                    .frame(height: 140)
+                    .clipped()
+                    .cornerRadius(8)
+            }
+
+            HStack(spacing: 12) {
+                switch mission.status {
+                case .active:
+                    if mission.requiresPhotoProof {
+                        PhotosPicker(selection: $pickedPhoto, matching: .images) {
+                            Label("Upload Proof", systemImage: "camera.fill")
+                                .font(.caption.bold())
+                        }
+                        .buttonStyle(.borderedProminent)
+                        .tint(Theme.waypoint)
+                        .foregroundColor(.black)
+                    } else {
+                        Button("Mark Arrived") {
+                            appState.submitMissionProof(missionID: mission.id, imageData: nil)
+                        }
+                        .buttonStyle(.borderedProminent)
+                        .tint(Theme.waypoint)
+                        .foregroundColor(.black)
+                    }
+                case .pendingApproval:
+                    Button("Approve & Pay +\(mission.heartReward) ❤️") {
+                        appState.approveMission(missionID: mission.id)
+                    }
+                    .buttonStyle(.borderedProminent)
+                    .tint(Theme.success)
+                case .completed, .expired:
+                    EmptyView()
+                }
+
+                Spacer()
+
+                Button(role: .destructive) {
+                    appState.deleteMission(missionID: mission.id)
+                } label: {
+                    Image(systemName: "trash").font(.caption)
+                }
+                .buttonStyle(.borderless)
+            }
+            .padding(.top, 4)
+        }
+        .padding(.vertical, 6)
+        .onChange(of: pickedPhoto) { _, newItem in
+            guard let newItem else { return }
+            Task {
+                guard let data = try? await newItem.loadTransferable(type: Data.self) else { return }
+                appState.submitMissionProof(missionID: mission.id, imageData: Self.downscaled(data))
+            }
+        }
+    }
+
+    private var statusColor: Color {
+        switch mission.status {
+        case .active: return Theme.waypoint
+        case .pendingApproval: return .orange
+        case .completed: return Theme.success
+        case .expired: return Theme.danger
+        }
+    }
+
+    /// Full-size photos are several MB; shrink before storing so the mission list stays light.
+    private static func downscaled(_ data: Data) -> Data {
+        guard let image = UIImage(data: data) else { return data }
+        let maxSide: CGFloat = 1024
+        let scale = min(1, maxSide / max(image.size.width, image.size.height))
+        let size = CGSize(width: image.size.width * scale, height: image.size.height * scale)
+        let resized = UIGraphicsImageRenderer(size: size).image { _ in image.draw(in: CGRect(origin: .zero, size: size)) }
+        return resized.jpegData(compressionQuality: 0.7) ?? data
+    }
+}

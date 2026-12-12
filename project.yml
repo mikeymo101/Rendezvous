@@ -1,0 +1,39 @@
+name: Rendezvous
+options:
+  bundleIdPrefix: com.mikeymo101
+  deploymentTarget:
+    iOS: "17.0"
+  createIntermediateGroups: true
+settings:
+  base:
+    SWIFT_VERSION: "5.0"
+    MARKETING_VERSION: "0.1.0"
+    CURRENT_PROJECT_VERSION: "1"
+    DEVELOPMENT_TEAM: ""
+    CODE_SIGN_STYLE: Automatic
+targets:
+  Rendezvous:
+    type: application
+    platform: iOS
+    sources:
+      - Rendezvous
+      - Shared
+    info:
+      path: Rendezvous/Info.plist
+      properties:
+        CFBundleDisplayName: Rendezvous
+        UILaunchScreen: {}
+        UISupportedInterfaceOrientations: [UIInterfaceOrientationPortrait]
+        UIUserInterfaceStyle: Dark
+        NSLocationWhenInUseUsageDescription: Rendezvous shows your position and mission waypoints on the radar map.
+        NSLocationAlwaysAndWhenInUseUsageDescription: Rendezvous shares where you are with your paired partner and checks when you reach a mission waypoint.
+        NSPhotoLibraryUsageDescription: Attach a photo as proof when you complete a mission.
+        NSCameraUsageDescription: Take a quick photo as proof when you complete a mission.
+        NSSupportsLiveActivities: true
+        UIBackgroundModes: [location]
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.mikeymo101.rendezvous
+        TARGETED_DEVICE_FAMILY: "1"
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+        ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME: AccentColor
