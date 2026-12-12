@@ -55,6 +55,18 @@ private struct MissionRow: View {
                     .foregroundColor(mission.pickedUp ? Theme.waypoint : Theme.pickup)
             }
 
+            VStack(alignment: .leading, spacing: 3) {
+                if let address = mission.pickupAddress {
+                    Label(address, systemImage: "bag.fill")
+                        .foregroundColor(mission.pickedUp ? .secondary : Theme.pickup)
+                }
+                if mission.meetCoordinate != nil {
+                    Label(mission.meetAddress ?? "Meet spot on map", systemImage: "flag.fill")
+                        .foregroundColor(Theme.waypoint)
+                }
+            }
+            .font(.caption.weight(.semibold))
+
             if !mission.details.isEmpty {
                 Text(mission.details)
                     .font(.subheadline)

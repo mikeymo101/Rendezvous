@@ -51,6 +51,11 @@ struct Mission: Identifiable, Codable, Equatable {
     var meetLatitude: Double? = nil
     var meetLongitude: Double? = nil
     var pickedUp: Bool = false
+    /// Human-readable labels for the stops (from search, or reverse-geocoded from a dropped pin).
+    var pickupAddress: String? = nil
+    var meetAddress: String? = nil
+
+    var currentAddress: String? { pickedUp ? (meetAddress ?? pickupAddress) : pickupAddress }
 
     var pickupCoordinate: CLLocationCoordinate2D {
         CLLocationCoordinate2D(latitude: latitude, longitude: longitude)

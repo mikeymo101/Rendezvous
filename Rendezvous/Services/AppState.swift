@@ -49,7 +49,9 @@ final class AppState: ObservableObject {
                 proofImageData: nil,
                 createdAt: now,
                 meetLatitude: 39.7445,
-                meetLongitude: -104.9850
+                meetLongitude: -104.9850,
+                pickupAddress: "Matcha bar, 16th St Mall, Denver",
+                meetAddress: "Home, Uptown, Denver"
             ),
             Mission(
                 id: UUID().uuidString,
@@ -64,7 +66,8 @@ final class AppState: ObservableObject {
                 requiresPhotoProof: false,
                 status: .active,
                 proofImageData: nil,
-                createdAt: now
+                createdAt: now,
+                pickupAddress: "Union Station Farmers Market, Denver"
             )
         ]
 
@@ -91,7 +94,9 @@ final class AppState: ObservableObject {
         title: String,
         details: String,
         pickup: CLLocationCoordinate2D,
+        pickupAddress: String? = nil,
         meet: CLLocationCoordinate2D?,
+        meetAddress: String? = nil,
         durationMinutes: Int?,
         heartReward: Int,
         directRewardText: String?,
@@ -112,7 +117,9 @@ final class AppState: ObservableObject {
             proofImageData: nil,
             createdAt: Date(),
             meetLatitude: meet?.latitude,
-            meetLongitude: meet?.longitude
+            meetLongitude: meet?.longitude,
+            pickupAddress: pickupAddress,
+            meetAddress: meetAddress
         )
         missions.insert(mission, at: 0)
         lastBannerMessage = "Go to the pickup for \(mission.title)."

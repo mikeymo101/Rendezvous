@@ -8,8 +8,13 @@ struct CreateMissionView: View {
 
     @State private var pickup: CLLocationCoordinate2D
     @State private var meet: CLLocationCoordinate2D?
-    /// Which pin a tap on the mini map moves.
+    @State private var pickupAddress: String?
+    @State private var meetAddress: String?
+    /// Which stop the search box and map taps set.
     @State private var placing: Stop = .pickup
+    @State private var mapPosition: MapCameraPosition
+    @StateObject private var search = AddressSearch()
+    @FocusState private var searchFocused: Bool
 
     @State private var title: String = ""
     @State private var details: String = ""
@@ -29,6 +34,9 @@ struct CreateMissionView: View {
 
     init(pickup: CLLocationCoordinate2D) {
         _pickup = State(initialValue: pickup)
+        _mapPosition = State(initialValue: .region(MKCoordinateRegion(
+            center: pickup, latitudinalMeters: 1500, longitudinalMeters: 1500
+        )))
     }
 
     var body: some View {
@@ -46,20 +54,57 @@ struct CreateMissionView: View {
                     }
                     .pickerStyle(.segmented)
 
-                    StopPickerMap(pickup: $pickup, meet: $meet, placing: placing)
-                        .frame(height: 220)
-                        .listRowInsets(EdgeInsets())
+                    HStack {
+                        Image(systemName: "magnifyingglass").foregroundColor(.secondary)
+                        TextField("Search address or place for \(placing.rawValue.lowercased())", text: $search.query)
+                            .focused($searchFocused)
+                            .textInputAutocapitalization(.words)
+                            .autocorrectionDisabled()
+                        if !search.query.isEmpty {
+                            Button { search.clear() } label: {
+                                Image(systemName: "xmark.circle.fill").foregroundColor(.secondary)
+                            }
+                            .buttonStyle(.borderless)
+                        }
+                    }
+
+                    ForEach(search.results, id: \.self) { result in
+                        Button {
+                            Task { await choose(result) }
+                        } label: {
+                            VStack(alignment: .leading, spacing: 2) {
+                                Text(result.title).foregroundColor(.primary)
+                                if !result.subtitle.isEmpty {
+                                    Text(result.subtitle).font(.caption).foregroundColor(.secondary)
+                                }
+                            }
+                        }
+                    }
+
+                    StopRow(symbol: "bag.fill", color: Theme.pickup, label: "Pickup",
+                            address: pickupAddress ?? "Search above or tap the map")
+                        .onTapGesture { placing = .pickup }
+                    StopRow(symbol: "flag.fill", color: Theme.waypoint, label: "Meet",
+                            address: meet == nil ? "Optional" : (meetAddress ?? "Looking up address…"))
+                        .onTapGesture { placing = .meet }
+
+                    StopPickerMap(pickup: pickup, meet: meet, position: $mapPosition) { coordinate in
+                        Task { await place(coordinate, label: nil) }
+                    }
+                    .frame(height: 220)
+                    .listRowInsets(EdgeInsets())
 
                     if meet != nil {
                         Button("Remove meet spot", role: .destructive) {
                             meet = nil
+                            meetAddress = nil
                             placing = .pickup
                         }
                     }
                 } header: {
                     Text("Route")
                 } footer: {
-                    Text("Pickup is required. Add a meet spot if they should bring it to you. Tap the map to move the selected pin.")
+                    Text("Pickup is required. Add a meet spot if they should bring it to you. Search for an address, or tap the map to drop the selected pin.")
                 }
 
                 Section("Timer") {
@@ -94,7 +139,9 @@ struct CreateMissionView: View {
                             title: title.isEmpty ? "Rendezvous" : title,
                             details: details,
                             pickup: pickup,
+                            pickupAddress: pickupAddress,
                             meet: meet,
+                            meetAddress: meetAddress,
                             durationMinutes: useTimer ? durationMinutes : nil,
                             heartReward: heartReward,
                             directRewardText: directReward,
@@ -105,28 +152,69 @@ struct CreateMissionView: View {
                     .bold()
                 }
             }
+            .task {
+                search.bias(to: pickup)
+                pickupAddress = await AddressSearch.address(for: pickup)
+            }
+        }
+    }
+
+    private func choose(_ result: MKLocalSearchCompletion) async {
+        guard let found = await search.resolve(result) else { return }
+        search.clear()
+        searchFocused = false
+        await place(found.coordinate, label: found.label)
+        withAnimation {
+            mapPosition = .region(MKCoordinateRegion(center: found.coordinate, latitudinalMeters: 1500, longitudinalMeters: 1500))
+        }
+    }
+
+    /// Sets the selected stop; if no label came from search, reverse-geocode one.
+    private func place(_ coordinate: CLLocationCoordinate2D, label: String?) async {
+        let stop = placing
+        switch stop {
+        case .pickup:
+            pickup = coordinate
+            pickupAddress = label
+        case .meet:
+            meet = coordinate
+            meetAddress = label
+        }
+        guard label == nil else { return }
+        let looked = await AddressSearch.address(for: coordinate)
+        switch stop {
+        case .pickup: pickupAddress = looked
+        case .meet: meetAddress = looked
         }
     }
 }
 
-/// Small map inside the form: tap to place whichever stop is selected.
-private struct StopPickerMap: View {
-    @Binding var pickup: CLLocationCoordinate2D
-    @Binding var meet: CLLocationCoordinate2D?
-    let placing: CreateMissionView.Stop
+private struct StopRow: View {
+    let symbol: String
+    let color: Color
+    let label: String
+    let address: String
 
-    @State private var position: MapCameraPosition
-
-    init(pickup: Binding<CLLocationCoordinate2D>, meet: Binding<CLLocationCoordinate2D?>, placing: CreateMissionView.Stop) {
-        _pickup = pickup
-        _meet = meet
-        self.placing = placing
-        _position = State(initialValue: .region(MKCoordinateRegion(
-            center: pickup.wrappedValue,
-            latitudinalMeters: 1500,
-            longitudinalMeters: 1500
-        )))
+    var body: some View {
+        HStack(spacing: 10) {
+            Image(systemName: symbol)
+                .foregroundColor(color)
+                .frame(width: 20)
+            VStack(alignment: .leading, spacing: 1) {
+                Text(label).font(.caption.bold()).foregroundColor(.secondary)
+                Text(address).font(.subheadline).lineLimit(2)
+            }
+        }
+        .contentShape(Rectangle())
     }
+}
+
+/// Small map inside the form: tap to drop whichever stop is selected.
+private struct StopPickerMap: View {
+    let pickup: CLLocationCoordinate2D
+    let meet: CLLocationCoordinate2D?
+    @Binding var position: MapCameraPosition
+    let onTap: (CLLocationCoordinate2D) -> Void
 
     var body: some View {
         MapReader { proxy in
@@ -143,10 +231,7 @@ private struct StopPickerMap: View {
             .mapStyle(.standard(elevation: .flat, emphasis: .muted, pointsOfInterest: .excludingAll))
             .onTapGesture { point in
                 guard let coordinate = proxy.convert(point, from: .local) else { return }
-                switch placing {
-                case .pickup: pickup = coordinate
-                case .meet: meet = coordinate
-                }
+                onTap(coordinate)
             }
         }
     }

@@ -24,6 +24,7 @@
 		9128143F5F2616B2B459C521 /* RadarMapView.swift in Sources */ = {isa = PBXBuildFile; fileRef = BA46D8CA1AE5AA28E99E37DC /* RadarMapView.swift */; };
 		975F2DED2038947A37A41E02 /* RewardsVaultView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 48F765A1AABAC7C69BFB30DD /* RewardsVaultView.swift */; };
 		EF812676BE6C33425F76373A /* Models.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0DC9A03234F9C5C358C8F322 /* Models.swift */; };
+		F2719BCA1037850F687FDCFD /* AddressSearch.swift in Sources */ = {isa = PBXBuildFile; fileRef = 91ECDD8075E233EB555EBA80 /* AddressSearch.swift */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
@@ -62,6 +63,7 @@
 		77679E21362E4956ACCC824D /* Rendezvous.app */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.application; path = Rendezvous.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		867392F7E2456206E5A15A4C /* PairingSettingsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PairingSettingsView.swift; sourceTree = "<group>"; };
 		87DC7FF9BB336CBEB969FDAE /* MissionLiveActivity.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MissionLiveActivity.swift; sourceTree = "<group>"; };
+		91ECDD8075E233EB555EBA80 /* AddressSearch.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AddressSearch.swift; sourceTree = "<group>"; };
 		AD4D1410EDB2186653234B71 /* LiveActivityController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LiveActivityController.swift; sourceTree = "<group>"; };
 		BA46D8CA1AE5AA28E99E37DC /* RadarMapView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RadarMapView.swift; sourceTree = "<group>"; };
 		BDC7B652480EA5FC6483AF90 /* RendezvousApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RendezvousApp.swift; sourceTree = "<group>"; };
@@ -125,6 +127,7 @@
 		E6E4EFE0D6E8C43FE4D29841 /* Services */ = {
 			isa = PBXGroup;
 			children = (
+				91ECDD8075E233EB555EBA80 /* AddressSearch.swift */,
 				077680F290A800CB79C60E0C /* AppState.swift */,
 				AD4D1410EDB2186653234B71 /* LiveActivityController.swift */,
 				37EE19E6966E0F2A9E6F3DC3 /* LocationManager.swift */,
@@ -249,6 +252,7 @@
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				F2719BCA1037850F687FDCFD /* AddressSearch.swift in Sources */,
 				5450DEE504BB267730919BFB /* AppState.swift in Sources */,
 				5082BE07EE5BFAA7C4D5653A /* ContentView.swift in Sources */,
 				171B39691507AFC6F0DDB25E /* CreateMissionView.swift in Sources */,

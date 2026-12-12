@@ -324,8 +324,15 @@ private struct ObjectiveCard: View {
             HStack {
                 Image(systemName: mission.pickedUp ? "flag.fill" : "bag.fill")
                     .foregroundColor(stepColor)
-                Text("\(mission.stepLabel) · \(locationManager.distanceString(to: mission.currentTarget))")
-                    .foregroundColor(.white.opacity(0.75))
+                VStack(alignment: .leading, spacing: 1) {
+                    Text("\(mission.stepLabel) · \(locationManager.distanceString(to: mission.currentTarget))")
+                        .foregroundColor(.white.opacity(0.75))
+                    if let address = mission.currentAddress {
+                        Text(address)
+                            .foregroundColor(.white)
+                            .lineLimit(1)
+                    }
+                }
                 Spacer()
                 Text("RENDEZVOUS")
                     .font(.system(size: 10, weight: .heavy, design: .monospaced))
