@@ -21,7 +21,7 @@ struct RadarMap: View {
                     }
                 }
 
-                ForEach(missions.filter { $0.status == .active }) { mission in
+                ForEach(missions.filter { $0.status == .active || $0.status == .waiting }) { mission in
                     MissionMapContent(mission: mission)
                 }
             }
@@ -211,7 +211,7 @@ struct RadarScreenView: View {
                         .hudOutline()
                 }
 
-                if let mission = appState.activeMission {
+                if let mission = appState.focusMission {
                     ObjectiveCard(mission: mission)
                 }
 
@@ -321,6 +321,45 @@ private struct ObjectiveCard: View {
 
             Divider().overlay(.white.opacity(0.15))
 
+            if mission.status == .waiting {
+                waitingFooter
+            } else {
+                stepFooter
+            }
+        }
+        .padding(14)
+        .background(Theme.cardNavy.opacity(0.95))
+        .overlay(alignment: .top) { Rectangle().fill(Theme.cardPink).frame(height: 3) }
+        .shadow(color: .black.opacity(0.5), radius: 10, y: 4)
+    }
+
+    @ViewBuilder private var waitingFooter: some View {
+        if mission.sentByMe {
+            Label("Waiting for \(appState.partner.name) to start", systemImage: "hourglass")
+                .font(.caption.bold())
+                .foregroundColor(Theme.accent)
+        } else {
+            HStack {
+                Text(mission.durationMinutes.map { $0 >= 60 ? "\($0 / 60) HR LIMIT" : "\($0) MIN LIMIT" } ?? "NO TIME LIMIT")
+                    .font(.system(size: 11, weight: .heavy, design: .monospaced))
+                    .foregroundColor(.white.opacity(0.7))
+                Spacer()
+                Button {
+                    appState.startMission(missionID: mission.id)
+                } label: {
+                    Text("START MISSION")
+                        .font(Theme.display(20))
+                        .foregroundColor(.black)
+                        .padding(.horizontal, 18)
+                        .padding(.vertical, 8)
+                        .background(Theme.waypoint)
+                        .clipShape(Parallelogram())
+                }
+            }
+        }
+    }
+
+    private var stepFooter: some View {
             HStack {
                 Image(systemName: mission.pickedUp ? "flag.fill" : "bag.fill")
                     .foregroundColor(stepColor)
@@ -339,10 +378,5 @@ private struct ObjectiveCard: View {
                     .foregroundColor(Theme.cardPink)
             }
             .font(.caption.weight(.semibold))
-        }
-        .padding(14)
-        .background(Theme.cardNavy.opacity(0.95))
-        .overlay(alignment: .top) { Rectangle().fill(Theme.cardPink).frame(height: 3) }
-        .shadow(color: .black.opacity(0.5), radius: 10, y: 4)
     }
 }

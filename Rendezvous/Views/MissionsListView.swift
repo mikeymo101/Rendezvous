@@ -36,6 +36,11 @@ private struct MissionRow: View {
                     .background(statusColor.opacity(0.2))
                     .foregroundColor(statusColor)
                     .cornerRadius(6)
+                if mission.status == .waiting, let mins = mission.durationMinutes {
+                    Text(mins >= 60 ? "\(mins / 60) hr limit" : "\(mins) min limit")
+                        .font(.caption.bold())
+                        .foregroundColor(.secondary)
+                }
                 if let expiresAt = mission.expiresAt, mission.status == .active {
                     Text(timerInterval: Date()...max(Date(), expiresAt), countsDown: true)
                         .font(.caption.monospacedDigit().bold())
@@ -90,6 +95,23 @@ private struct MissionRow: View {
 
             HStack(spacing: 12) {
                 switch mission.status {
+                case .waiting where mission.sentByMe:
+                    Label("Waiting for \(appState.partner.name) to start", systemImage: "hourglass")
+                        .font(.caption.bold())
+                        .foregroundColor(Theme.accent)
+                case .waiting:
+                    Button {
+                        appState.startMission(missionID: mission.id)
+                    } label: {
+                        Text("START MISSION")
+                            .font(Theme.display(18))
+                            .foregroundColor(.black)
+                            .padding(.horizontal, 16)
+                            .padding(.vertical, 8)
+                            .background(Theme.waypoint)
+                            .clipShape(Parallelogram())
+                    }
+                    .buttonStyle(.borderless)
                 case .active where mission.isOnPickupLeg:
                     Button("Picked Up") {
                         appState.reachCurrentTarget(missionID: mission.id)
@@ -147,6 +169,7 @@ private struct MissionRow: View {
 
     private var statusColor: Color {
         switch mission.status {
+        case .waiting: return Theme.accent
         case .active: return Theme.waypoint
         case .pendingApproval: return .orange
         case .completed: return Theme.success

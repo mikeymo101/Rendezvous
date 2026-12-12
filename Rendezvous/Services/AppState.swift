@@ -51,7 +51,9 @@ final class AppState: ObservableObject {
                 meetLatitude: 39.7445,
                 meetLongitude: -104.9850,
                 pickupAddress: "Matcha bar, 16th St Mall, Denver",
-                meetAddress: "Home, Uptown, Denver"
+                meetAddress: "Home, Uptown, Denver",
+                durationMinutes: 45,
+                startedAt: now
             ),
             Mission(
                 id: UUID().uuidString,
@@ -60,14 +62,15 @@ final class AppState: ObservableObject {
                 latitude: 39.7470,
                 longitude: -104.9780,
                 radiusMeters: 150,
-                expiresAt: now.addingTimeInterval(180 * 60),
+                expiresAt: nil,
                 heartReward: 75,
                 directRewardText: "Bedroom Pass",
                 requiresPhotoProof: false,
-                status: .active,
+                status: .waiting,
                 proofImageData: nil,
                 createdAt: now,
-                pickupAddress: "Union Station Farmers Market, Denver"
+                pickupAddress: "Union Station Farmers Market, Denver",
+                durationMinutes: 180
             )
         ]
 
@@ -82,10 +85,32 @@ final class AppState: ObservableObject {
 
         startExpirationCheck()
         startPartnerSimulation()
+
+        #if DEBUG
+        // `-demoSend YES` sends a test mission at launch to exercise the partner-start notification.
+        if UserDefaults.standard.bool(forKey: "demoSend") {
+            createMission(
+                title: "Taco Run",
+                details: "Two al pastor, extra lime.",
+                pickup: CLLocationCoordinate2D(latitude: 39.7380, longitude: -104.9850),
+                pickupAddress: "Taqueria, Colfax Ave, Denver",
+                meet: nil,
+                durationMinutes: 30,
+                heartReward: 30,
+                directRewardText: nil,
+                requiresPhotoProof: false
+            )
+        }
+        #endif
     }
 
     var activeMission: Mission? {
         missions.first { $0.status == .active }
+    }
+
+    /// What the radar card shows: the running mission, else the next one waiting to be started.
+    var focusMission: Mission? {
+        activeMission ?? missions.first { $0.status == .waiting }
     }
 
     // MARK: Missions
@@ -109,21 +134,52 @@ final class AppState: ObservableObject {
             latitude: pickup.latitude,
             longitude: pickup.longitude,
             radiusMeters: 120,
-            expiresAt: durationMinutes.map { Date().addingTimeInterval(TimeInterval($0 * 60)) },
+            expiresAt: nil,
             heartReward: heartReward,
             directRewardText: directRewardText?.isEmpty == true ? nil : directRewardText,
             requiresPhotoProof: requiresPhotoProof,
-            status: .active,
+            status: .waiting,
             proofImageData: nil,
             createdAt: Date(),
             meetLatitude: meet?.latitude,
             meetLongitude: meet?.longitude,
             pickupAddress: pickupAddress,
-            meetAddress: meetAddress
+            meetAddress: meetAddress,
+            durationMinutes: durationMinutes,
+            sentByMe: true
         )
         missions.insert(mission, at: 0)
-        lastBannerMessage = "Go to the pickup for \(mission.title)."
-        // SYNC: insert mission row for coupleCode
+        lastBannerMessage = "Mission sent to \(partner.name)."
+        // SYNC: insert mission row for coupleCode + push "new mission" to partner
+
+        // Demo mode: the partner accepts a few seconds later so the "they're on it" alert can be seen.
+        Task { [weak self, id = mission.id] in
+            try? await Task.sleep(for: .seconds(6))
+            self?.startMission(missionID: id)
+        }
+    }
+
+    /// Receiver taps Start: the clock begins now and the sender is told they're on it.
+    func startMission(missionID: String) {
+        guard let idx = missions.firstIndex(where: { $0.id == missionID }),
+              missions[idx].status == .waiting else { return }
+        let now = Date()
+        missions[idx].status = .active
+        missions[idx].startedAt = now
+        missions[idx].expiresAt = missions[idx].durationMinutes.map { now.addingTimeInterval(TimeInterval($0 * 60)) }
+
+        let mission = missions[idx]
+        if mission.sentByMe {
+            // I'm the sender: this is the alert I'd get when my partner starts.
+            Notifier.shared.post(
+                title: "🎯 \(partner.name) is on it",
+                body: "Started \(mission.title). \(mission.durationMinutes.map { "\($0) min on the clock." } ?? "")"
+            )
+            lastBannerMessage = "\(partner.name) started \(mission.title)."
+        } else {
+            celebration = Celebration(title: "MISSION STARTED", subtitle: "Go to the pickup")
+            // SYNC: update mission + push "🎯 <me> is on it" to partner
+        }
     }
 
     /// Called by the geofence or the "Picked Up" / "Mark Arrived" buttons.

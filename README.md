@@ -16,6 +16,8 @@ Runs fully on one phone/Simulator with a simulated partner ("Sam") who walks tow
 |---|---|
 | Dark radar map (Apple Maps), partner blip, waypoint pins | Real partner pairing and sync between two phones |
 | Two-stop missions: required **pickup** pin, optional **meet** pin, dotted route, step 1 → step 2 | Sign-in |
+| Address search (Apple Maps autocomplete) or tap-to-drop with auto address | |
+| **Start Mission**: missions arrive "not started"; the receiver taps Start, the clock begins, the sender gets a "🎯 they're on it" notification (simulated in demo) | Notifications reaching the *other* phone (needs pairing + push) |
 | Timer, heart reward, bonus reward, photo or arrival proof | |
 | Arrival check (geofence) and photo proof | App Store build |
 | Approve missions, earn hearts, redeem rewards, full-screen "Mission Complete" moment | |
@@ -33,6 +35,8 @@ xcodegen generate
 open Rendezvous.xcodeproj
 ```
 Pick an iPhone simulator and press Run. In the Simulator, set **Features → Location → Custom Location** to `39.7392, -104.9903` (Denver) so the demo partner and missions are nearby.
+
+Debug: launch with `-demoSend YES` to send a test mission that "Sam" starts 6 seconds later (fires the notification).
 
 Tip: launch with `-tab 1` (Missions), `-tab 2` (Rewards) or `-tab 3` (Couple) to open a specific tab.
 

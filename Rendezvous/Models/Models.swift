@@ -2,6 +2,7 @@ import Foundation
 import CoreLocation
 
 enum MissionStatus: String, Codable, CaseIterable {
+    case waiting
     case active
     case pendingApproval
     case completed
@@ -9,6 +10,7 @@ enum MissionStatus: String, Codable, CaseIterable {
 
     var label: String {
         switch self {
+        case .waiting: return "NOT STARTED"
         case .active: return "ACTIVE"
         case .pendingApproval: return "AWAITING APPROVAL"
         case .completed: return "MISSION COMPLETE"
@@ -54,6 +56,12 @@ struct Mission: Identifiable, Codable, Equatable {
     /// Human-readable labels for the stops (from search, or reverse-geocoded from a dropped pin).
     var pickupAddress: String? = nil
     var meetAddress: String? = nil
+
+    /// Time limit chosen by the sender; the clock starts when the receiver taps Start.
+    var durationMinutes: Int? = nil
+    var startedAt: Date? = nil
+    /// Demo-mode stand-in for "who sent it" until real pairing exists.
+    var sentByMe: Bool = false
 
     var currentAddress: String? { pickedUp ? (meetAddress ?? pickupAddress) : pickupAddress }
 

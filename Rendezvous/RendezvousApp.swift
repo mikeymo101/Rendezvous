@@ -6,6 +6,7 @@ struct RendezvousApp: App {
     @StateObject private var locationManager = LocationManager()
 
     init() {
+        Notifier.shared.setUp()
         // Large nav titles in the same heavy condensed voice as the HUD.
         let appearance = UINavigationBarAppearance()
         appearance.configureWithTransparentBackground()

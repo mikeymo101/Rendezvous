@@ -14,6 +14,7 @@
 		2D539ADF480990CBD3CF3AA5 /* PairingSettingsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 867392F7E2456206E5A15A4C /* PairingSettingsView.swift */; };
 		2E301984FF46F812F0A48569 /* MissionsListView.swift in Sources */ = {isa = PBXBuildFile; fileRef = CCD79A2BB479673A6CAD6435 /* MissionsListView.swift */; };
 		38BA28617580ED75CC6B6777 /* RendezvousApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = BDC7B652480EA5FC6483AF90 /* RendezvousApp.swift */; };
+		44EAD34C025F956DC7CEC484 /* Notifier.swift in Sources */ = {isa = PBXBuildFile; fileRef = A941FC8470A81E68558A0285 /* Notifier.swift */; };
 		4B4AD206DE32C5FAA041A641 /* MissionAttributes.swift in Sources */ = {isa = PBXBuildFile; fileRef = CB6AAAC61974CAE56439111C /* MissionAttributes.swift */; };
 		5082BE07EE5BFAA7C4D5653A /* ContentView.swift in Sources */ = {isa = PBXBuildFile; fileRef = F0329205E973AE2C398469C9 /* ContentView.swift */; };
 		53FE43AC3CDA094BCFF0FAF3 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 53693D5DDED88C2CC3D7F54B /* Assets.xcassets */; };
@@ -64,6 +65,7 @@
 		867392F7E2456206E5A15A4C /* PairingSettingsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PairingSettingsView.swift; sourceTree = "<group>"; };
 		87DC7FF9BB336CBEB969FDAE /* MissionLiveActivity.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MissionLiveActivity.swift; sourceTree = "<group>"; };
 		91ECDD8075E233EB555EBA80 /* AddressSearch.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AddressSearch.swift; sourceTree = "<group>"; };
+		A941FC8470A81E68558A0285 /* Notifier.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Notifier.swift; sourceTree = "<group>"; };
 		AD4D1410EDB2186653234B71 /* LiveActivityController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LiveActivityController.swift; sourceTree = "<group>"; };
 		BA46D8CA1AE5AA28E99E37DC /* RadarMapView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RadarMapView.swift; sourceTree = "<group>"; };
 		BDC7B652480EA5FC6483AF90 /* RendezvousApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RendezvousApp.swift; sourceTree = "<group>"; };
@@ -131,6 +133,7 @@
 				077680F290A800CB79C60E0C /* AppState.swift */,
 				AD4D1410EDB2186653234B71 /* LiveActivityController.swift */,
 				37EE19E6966E0F2A9E6F3DC3 /* LocationManager.swift */,
+				A941FC8470A81E68558A0285 /* Notifier.swift */,
 			);
 			path = Services;
 			sourceTree = "<group>";
@@ -261,6 +264,7 @@
 				4B4AD206DE32C5FAA041A641 /* MissionAttributes.swift in Sources */,
 				2E301984FF46F812F0A48569 /* MissionsListView.swift in Sources */,
 				EF812676BE6C33425F76373A /* Models.swift in Sources */,
+				44EAD34C025F956DC7CEC484 /* Notifier.swift in Sources */,
 				2D539ADF480990CBD3CF3AA5 /* PairingSettingsView.swift in Sources */,
 				9128143F5F2616B2B459C521 /* RadarMapView.swift in Sources */,
 				38BA28617580ED75CC6B6777 /* RendezvousApp.swift in Sources */,
