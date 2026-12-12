@@ -10,6 +10,9 @@ enum Theme {
     static let sunsetPurple = Color(red: 0.48, green: 0.17, blue: 0.75)
     static let danger = Color(red: 1.0, green: 0.3, blue: 0.3)
     static let success = Color(red: 0.3, green: 0.9, blue: 0.5)
+    // Mission card: soft pink on deep navy.
+    static let cardPink = Color(red: 0.96, green: 0.62, blue: 0.78)
+    static let cardNavy = Color(red: 0.13, green: 0.14, blue: 0.22)
 
     static let sunset = LinearGradient(
         colors: [sunsetPurple, partner, sunsetOrange],

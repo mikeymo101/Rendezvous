@@ -68,44 +68,84 @@ struct MissionMapContent: MapContent {
                 .stroke(Theme.waypoint.opacity(0.8), style: StrokeStyle(lineWidth: 3, lineCap: .round, dash: [2, 8]))
 
             Annotation("Meet", coordinate: meet, anchor: .bottom) {
-                StopPin(symbol: "flag.fill", color: Theme.waypoint, dimmed: false)
+                StopPin(symbol: "flag.fill", color: Theme.waypoint, dimmed: false, isTarget: mission.pickedUp)
             }
         }
 
         Annotation(mission.meetCoordinate == nil ? mission.title : "Pickup", coordinate: mission.pickupCoordinate, anchor: .bottom) {
-            StopPin(symbol: "bag.fill", color: Theme.pickup, dimmed: mission.pickedUp)
+            StopPin(symbol: "bag.fill", color: Theme.pickup, dimmed: mission.pickedUp, isTarget: !mission.pickedUp)
         }
     }
 }
 
+/// Black teardrop pin with a colored glyph. The stop you're heading to gets a heart badge
+/// and a spinning white ring so it reads as "go here" at a glance.
 private struct StopPin: View {
     let symbol: String
     let color: Color
     let dimmed: Bool
+    var isTarget: Bool = false
+
+    @State private var spin = false
 
     var body: some View {
-        VStack(spacing: 0) {
-            Image(systemName: symbol)
-                .font(.system(size: 14, weight: .black))
-                .foregroundColor(.black)
-                .frame(width: 30, height: 30)
-                .background(Circle().fill(color))
-                .overlay(Circle().stroke(.black, lineWidth: 2))
-            Triangle()
-                .fill(color)
-                .frame(width: 10, height: 7)
+        ZStack {
+            if isTarget {
+                Circle()
+                    .trim(from: 0, to: 0.72)
+                    .stroke(.white, style: StrokeStyle(lineWidth: 3, lineCap: .round))
+                    .frame(width: 54, height: 54)
+                    .rotationEffect(.degrees(spin ? 360 : 0))
+                    .offset(y: -4)
+                    .shadow(color: .black.opacity(0.5), radius: 2)
+            }
+
+            ZStack {
+                Teardrop()
+                    .fill(Color(red: 0.07, green: 0.07, blue: 0.1))
+                    .overlay(Teardrop().stroke(.white.opacity(0.25), lineWidth: 1))
+                    .frame(width: 34, height: 44)
+                Image(systemName: symbol)
+                    .font(.system(size: 15, weight: .black))
+                    .foregroundColor(color)
+                    .offset(y: -5)
+            }
+            .overlay(alignment: .topTrailing) {
+                if isTarget {
+                    Image(systemName: "heart.fill")
+                        .font(.system(size: 9, weight: .black))
+                        .foregroundColor(.white)
+                        .padding(4)
+                        .background(Circle().fill(Theme.partner))
+                        .offset(x: 7, y: -5)
+                }
+            }
         }
-        .shadow(color: color.opacity(dimmed ? 0 : 0.9), radius: 8)
+        // Anchor point is the bottom of the frame, so the teardrop's tip sits on the coordinate.
+        .frame(width: 60, height: 60, alignment: .bottom)
+        .shadow(color: .black.opacity(0.4), radius: 4, y: 2)
         .opacity(dimmed ? 0.35 : 1)
+        .onAppear {
+            guard isTarget else { return }
+            withAnimation(.linear(duration: 2.5).repeatForever(autoreverses: false)) { spin = true }
+        }
     }
 }
 
-private struct Triangle: Shape {
+/// Classic map-pin silhouette: round head tapering to a point at the bottom.
+private struct Teardrop: Shape {
     func path(in rect: CGRect) -> Path {
-        Path { p in
-            p.move(to: CGPoint(x: rect.minX, y: rect.minY))
-            p.addLine(to: CGPoint(x: rect.maxX, y: rect.minY))
-            p.addLine(to: CGPoint(x: rect.midX, y: rect.maxY))
+        let r = rect.width / 2
+        let center = CGPoint(x: rect.midX, y: rect.minY + r)
+        return Path { p in
+            p.move(to: CGPoint(x: rect.midX, y: rect.maxY))
+            p.addCurve(to: CGPoint(x: rect.minX, y: center.y),
+                       control1: CGPoint(x: rect.midX - r * 0.35, y: rect.maxY - r * 0.55),
+                       control2: CGPoint(x: rect.minX, y: center.y + r * 0.75))
+            p.addArc(center: center, radius: r, startAngle: .degrees(180), endAngle: .degrees(0), clockwise: false)
+            p.addCurve(to: CGPoint(x: rect.midX, y: rect.maxY),
+                       control1: CGPoint(x: rect.maxX, y: center.y + r * 0.75),
+                       control2: CGPoint(x: rect.midX + r * 0.35, y: rect.maxY - r * 0.55))
             p.closeSubpath()
         }
     }
@@ -223,55 +263,79 @@ struct Parallelogram: Shape {
 
 private struct ObjectiveCard: View {
     @EnvironmentObject var locationManager: LocationManager
+    @EnvironmentObject var appState: AppState
     let mission: Mission
 
     private var stepColor: Color { mission.pickedUp ? Theme.waypoint : Theme.pickup }
+    private var isNew: Bool { Date().timeIntervalSince(mission.createdAt) < 10 * 60 }
+    private var initial: String { String(mission.title.first.map { String($0) } ?? "R").uppercased() }
 
     var body: some View {
-        HStack(spacing: 0) {
-            Rectangle().fill(Theme.sunset).frame(width: 5)
-            VStack(alignment: .leading, spacing: 4) {
-                HStack {
-                    Text(mission.stepLabel)
-                        .font(.caption2.weight(.heavy))
-                        .foregroundColor(stepColor)
-                    Spacer()
-                    if let expiresAt = mission.expiresAt {
-                        // Text(timerInterval:) ticks on its own, so no Timer publisher is needed.
-                        Text(timerInterval: Date()...max(Date(), expiresAt), countsDown: true)
-                            .font(Theme.display(20).monospacedDigit())
-                            .foregroundColor(Theme.danger)
-                            .multilineTextAlignment(.trailing)
-                    }
+        VStack(alignment: .leading, spacing: 8) {
+            HStack {
+                Text("\(appState.partner.name.uppercased())'S MISSION")
+                    .font(.system(size: 10, weight: .bold, design: .monospaced))
+                    .foregroundColor(Theme.cardPink)
+                Spacer()
+                if let expiresAt = mission.expiresAt {
+                    // Text(timerInterval:) ticks on its own, so no Timer publisher is needed.
+                    Text(timerInterval: Date()...max(Date(), expiresAt), countsDown: true)
+                        .font(Theme.display(18).monospacedDigit())
+                        .foregroundColor(Theme.danger)
+                        .multilineTextAlignment(.trailing)
+                        .frame(maxWidth: 70, alignment: .trailing)
                 }
-                Text(mission.title.uppercased())
-                    .font(Theme.display(24))
-                    .foregroundColor(.white)
-                    .lineLimit(1)
-                    .minimumScaleFactor(0.7)
-                // Subtitle-style briefing with the destination word highlighted.
-                (Text("Go to the ")
-                 + Text(mission.isOnPickupLeg || mission.meetCoordinate == nil ? "pickup" : "meet spot")
-                    .foregroundColor(stepColor).bold()
-                 + Text(" · \(locationManager.distanceString(to: mission.currentTarget))"))
-                    .font(.subheadline)
-                    .foregroundColor(.white.opacity(0.9))
-                HStack {
-                    Text("+\(mission.heartReward) ❤️")
-                        .font(.caption.bold())
-                        .foregroundColor(Theme.partner)
-                    if let direct = mission.directRewardText {
-                        Text("· \(direct)")
-                            .font(.caption)
-                            .foregroundColor(.white.opacity(0.75))
-                    }
+                if isNew {
+                    Text("NEW")
+                        .font(.system(size: 10, weight: .heavy, design: .monospaced))
+                        .foregroundColor(.black)
+                        .padding(.horizontal, 6)
+                        .padding(.vertical, 3)
+                        .background(Theme.cardPink)
                 }
             }
-            .padding(12)
+
+            HStack(spacing: 10) {
+                Text(initial)
+                    .font(Theme.display(24))
+                    .foregroundColor(.black)
+                    .frame(width: 38, height: 38)
+                    .background(Theme.cardPink)
+                Text(mission.title.uppercased())
+                    .font(Theme.display(26))
+                    .foregroundColor(.white)
+                    .lineLimit(2)
+                    .minimumScaleFactor(0.7)
+            }
+
+            HStack(spacing: 4) {
+                Text("+\(mission.heartReward)")
+                    .foregroundColor(Theme.cardPink)
+                    .bold()
+                Image(systemName: "heart.fill").foregroundColor(Theme.cardPink)
+                Text(mission.directRewardText.map { "· \($0)" } ?? "· \(appState.partner.name) will appreciate this")
+                    .foregroundColor(.white.opacity(0.85))
+                    .lineLimit(1)
+            }
+            .font(.subheadline)
+
+            Divider().overlay(.white.opacity(0.15))
+
+            HStack {
+                Image(systemName: mission.pickedUp ? "flag.fill" : "bag.fill")
+                    .foregroundColor(stepColor)
+                Text("\(mission.stepLabel) · \(locationManager.distanceString(to: mission.currentTarget))")
+                    .foregroundColor(.white.opacity(0.75))
+                Spacer()
+                Text("RENDEZVOUS")
+                    .font(.system(size: 10, weight: .heavy, design: .monospaced))
+                    .foregroundColor(Theme.cardPink)
+            }
+            .font(.caption.weight(.semibold))
         }
-        // Without this the stripe Rectangle grows to fill the whole screen height.
-        .fixedSize(horizontal: false, vertical: true)
-        .background(.black.opacity(0.85))
-        .cornerRadius(4)
+        .padding(14)
+        .background(Theme.cardNavy.opacity(0.95))
+        .overlay(alignment: .top) { Rectangle().fill(Theme.cardPink).frame(height: 3) }
+        .shadow(color: .black.opacity(0.5), radius: 10, y: 4)
     }
 }
