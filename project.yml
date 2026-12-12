@@ -31,9 +31,28 @@ targets:
         NSCameraUsageDescription: Take a quick photo as proof when you complete a mission.
         NSSupportsLiveActivities: true
         UIBackgroundModes: [location]
+    dependencies:
+      - target: RendezvousWidget
     settings:
       base:
         PRODUCT_BUNDLE_IDENTIFIER: com.mikeymo101.rendezvous
         TARGETED_DEVICE_FAMILY: "1"
         ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
         ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME: AccentColor
+  RendezvousWidget:
+    type: app-extension
+    platform: iOS
+    sources:
+      - RendezvousWidget
+      - Shared
+    info:
+      path: RendezvousWidget/Info.plist
+      properties:
+        CFBundleDisplayName: Rendezvous
+        NSExtension:
+          NSExtensionPointIdentifier: com.apple.widgetkit-extension
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.mikeymo101.rendezvous.widget
+        TARGETED_DEVICE_FAMILY: "1"
+        SKIP_INSTALL: YES

@@ -17,6 +17,7 @@ struct RendezvousApp: App {
                 }
                 .onReceive(appState.$missions) { missions in
                     locationManager.updateGeofences(for: missions)
+                    LiveActivityController.sync(activeMission: missions.first { $0.status == .active })
                 }
                 .onReceive(locationManager.$arrivedMissionID.compactMap { $0 }) { missionID in
                     appState.handleArrival(missionID: missionID)
