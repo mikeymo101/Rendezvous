@@ -112,6 +112,15 @@ private struct MissionRow: View {
                             .clipShape(Parallelogram())
                     }
                     .buttonStyle(.borderless)
+                case .active where appState.isLive && mission.sentByMe:
+                    Label(mission.pickedUp ? "\(appState.partner.name) picked it up" : "\(appState.partner.name) is on it",
+                          systemImage: "figure.walk")
+                        .font(.caption.bold())
+                        .foregroundColor(Theme.accent)
+                case .pendingApproval where appState.isLive && !mission.sentByMe:
+                    Label("Waiting for \(appState.partner.name) to approve", systemImage: "hourglass")
+                        .font(.caption.bold())
+                        .foregroundColor(Theme.accent)
                 case .active where mission.isOnPickupLeg:
                     Button("Picked Up") {
                         appState.reachCurrentTarget(missionID: mission.id)

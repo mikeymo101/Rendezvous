@@ -6,6 +6,14 @@ struct ContentView: View {
     @State private var tab = UserDefaults.standard.integer(forKey: "tab")
 
     var body: some View {
+        if appState.pairing == .paired {
+            main
+        } else {
+            PairingGateView()
+        }
+    }
+
+    private var main: some View {
         ZStack(alignment: .top) {
             TabView(selection: $tab) {
                 RadarScreenView()

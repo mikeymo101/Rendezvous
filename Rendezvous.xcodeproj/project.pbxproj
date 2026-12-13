@@ -19,11 +19,14 @@
 		5082BE07EE5BFAA7C4D5653A /* ContentView.swift in Sources */ = {isa = PBXBuildFile; fileRef = F0329205E973AE2C398469C9 /* ContentView.swift */; };
 		53FE43AC3CDA094BCFF0FAF3 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 53693D5DDED88C2CC3D7F54B /* Assets.xcassets */; };
 		5450DEE504BB267730919BFB /* AppState.swift in Sources */ = {isa = PBXBuildFile; fileRef = 077680F290A800CB79C60E0C /* AppState.swift */; };
+		6364623D5CEF013A8AE5128C /* Supabase in Frameworks */ = {isa = PBXBuildFile; productRef = 66364CB74A7C0D5DA7F2FCED /* Supabase */; };
 		702A98C7657A4F803E57F644 /* MissionLiveActivity.swift in Sources */ = {isa = PBXBuildFile; fileRef = 87DC7FF9BB336CBEB969FDAE /* MissionLiveActivity.swift */; };
 		7B214D638E35D57BBAAA1967 /* LocationManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = 37EE19E6966E0F2A9E6F3DC3 /* LocationManager.swift */; };
+		82410857B44AD6917B9907D7 /* PairingGateView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2C0BD68AED52130A7C87A05D /* PairingGateView.swift */; };
 		8796D6B6C1196F0EEED889C9 /* RendezvousWidget.appex in Embed Foundation Extensions */ = {isa = PBXBuildFile; fileRef = 1239501975CEC75FBFB90BED /* RendezvousWidget.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
 		9128143F5F2616B2B459C521 /* RadarMapView.swift in Sources */ = {isa = PBXBuildFile; fileRef = BA46D8CA1AE5AA28E99E37DC /* RadarMapView.swift */; };
 		975F2DED2038947A37A41E02 /* RewardsVaultView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 48F765A1AABAC7C69BFB30DD /* RewardsVaultView.swift */; };
+		D5D2934E9F0458F23F4E5747 /* SyncService.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8755FD617A3F644334E5F1B8 /* SyncService.swift */; };
 		EF812676BE6C33425F76373A /* Models.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0DC9A03234F9C5C358C8F322 /* Models.swift */; };
 		F2719BCA1037850F687FDCFD /* AddressSearch.swift in Sources */ = {isa = PBXBuildFile; fileRef = 91ECDD8075E233EB555EBA80 /* AddressSearch.swift */; };
 /* End PBXBuildFile section */
@@ -56,13 +59,16 @@
 		077680F290A800CB79C60E0C /* AppState.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppState.swift; sourceTree = "<group>"; };
 		0DC9A03234F9C5C358C8F322 /* Models.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Models.swift; sourceTree = "<group>"; };
 		1239501975CEC75FBFB90BED /* RendezvousWidget.appex */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = "wrapper.app-extension"; path = RendezvousWidget.appex; sourceTree = BUILT_PRODUCTS_DIR; };
+		2C0BD68AED52130A7C87A05D /* PairingGateView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PairingGateView.swift; sourceTree = "<group>"; };
 		2E3861608E526A44243527A2 /* CreateMissionView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CreateMissionView.swift; sourceTree = "<group>"; };
 		37EE19E6966E0F2A9E6F3DC3 /* LocationManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LocationManager.swift; sourceTree = "<group>"; };
 		48F765A1AABAC7C69BFB30DD /* RewardsVaultView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RewardsVaultView.swift; sourceTree = "<group>"; };
+		4D6E72BA2E082DE3127FAFCF /* Backend.xcconfig */ = {isa = PBXFileReference; lastKnownFileType = text.xcconfig; path = Backend.xcconfig; sourceTree = "<group>"; };
 		53693D5DDED88C2CC3D7F54B /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
 		54678437B0C274417FB811B8 /* Theme.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Theme.swift; sourceTree = "<group>"; };
 		77679E21362E4956ACCC824D /* Rendezvous.app */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.application; path = Rendezvous.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		867392F7E2456206E5A15A4C /* PairingSettingsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PairingSettingsView.swift; sourceTree = "<group>"; };
+		8755FD617A3F644334E5F1B8 /* SyncService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SyncService.swift; sourceTree = "<group>"; };
 		87DC7FF9BB336CBEB969FDAE /* MissionLiveActivity.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MissionLiveActivity.swift; sourceTree = "<group>"; };
 		91ECDD8075E233EB555EBA80 /* AddressSearch.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AddressSearch.swift; sourceTree = "<group>"; };
 		A941FC8470A81E68558A0285 /* Notifier.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Notifier.swift; sourceTree = "<group>"; };
@@ -76,10 +82,22 @@
 		F0329205E973AE2C398469C9 /* ContentView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ContentView.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
+/* Begin PBXFrameworksBuildPhase section */
+		299DD88577BC9DA1A35E6494 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				6364623D5CEF013A8AE5128C /* Supabase in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXFrameworksBuildPhase section */
+
 /* Begin PBXGroup section */
 		2AEBF8D25FF8A49AB857874E = {
 			isa = PBXGroup;
 			children = (
+				84BAD8B75A2536821E98E43D /* Config */,
 				E8DC1CE41B9ACDFDFC4C9074 /* Rendezvous */,
 				F69D26E7359C68B431C94A18 /* RendezvousWidget */,
 				73757C3E8F8846DBE3C29910 /* Shared */,
@@ -93,6 +111,7 @@
 				F0329205E973AE2C398469C9 /* ContentView.swift */,
 				2E3861608E526A44243527A2 /* CreateMissionView.swift */,
 				CCD79A2BB479673A6CAD6435 /* MissionsListView.swift */,
+				2C0BD68AED52130A7C87A05D /* PairingGateView.swift */,
 				867392F7E2456206E5A15A4C /* PairingSettingsView.swift */,
 				BA46D8CA1AE5AA28E99E37DC /* RadarMapView.swift */,
 				48F765A1AABAC7C69BFB30DD /* RewardsVaultView.swift */,
@@ -117,6 +136,14 @@
 			path = Shared;
 			sourceTree = "<group>";
 		};
+		84BAD8B75A2536821E98E43D /* Config */ = {
+			isa = PBXGroup;
+			children = (
+				4D6E72BA2E082DE3127FAFCF /* Backend.xcconfig */,
+			);
+			path = Config;
+			sourceTree = "<group>";
+		};
 		C0A00C8C7B0D7BB0FEAFC185 /* Products */ = {
 			isa = PBXGroup;
 			children = (
@@ -134,6 +161,7 @@
 				AD4D1410EDB2186653234B71 /* LiveActivityController.swift */,
 				37EE19E6966E0F2A9E6F3DC3 /* LocationManager.swift */,
 				A941FC8470A81E68558A0285 /* Notifier.swift */,
+				8755FD617A3F644334E5F1B8 /* SyncService.swift */,
 			);
 			path = Services;
 			sourceTree = "<group>";
@@ -186,6 +214,7 @@
 			buildPhases = (
 				44E0FC9EBE40E54DEEC4282A /* Sources */,
 				4DB18C8BF5D43687B05352CB /* Resources */,
+				299DD88577BC9DA1A35E6494 /* Frameworks */,
 				6742144CDB33F3E1DCE46C0F /* Embed Foundation Extensions */,
 			);
 			buildRules = (
@@ -195,6 +224,7 @@
 			);
 			name = Rendezvous;
 			packageProductDependencies = (
+				66364CB74A7C0D5DA7F2FCED /* Supabase */,
 			);
 			productName = Rendezvous;
 			productReference = 77679E21362E4956ACCC824D /* Rendezvous.app */;
@@ -228,6 +258,9 @@
 			);
 			mainGroup = 2AEBF8D25FF8A49AB857874E;
 			minimizedProjectReferenceProxies = 1;
+			packageReferences = (
+				5530FAB97AC38416A9C46197 /* XCRemoteSwiftPackageReference "supabase-swift" */,
+			);
 			preferredProjectObjectVersion = 77;
 			productRefGroup = C0A00C8C7B0D7BB0FEAFC185 /* Products */;
 			projectDirPath = "";
@@ -265,10 +298,12 @@
 				2E301984FF46F812F0A48569 /* MissionsListView.swift in Sources */,
 				EF812676BE6C33425F76373A /* Models.swift in Sources */,
 				44EAD34C025F956DC7CEC484 /* Notifier.swift in Sources */,
+				82410857B44AD6917B9907D7 /* PairingGateView.swift in Sources */,
 				2D539ADF480990CBD3CF3AA5 /* PairingSettingsView.swift in Sources */,
 				9128143F5F2616B2B459C521 /* RadarMapView.swift in Sources */,
 				38BA28617580ED75CC6B6777 /* RendezvousApp.swift in Sources */,
 				975F2DED2038947A37A41E02 /* RewardsVaultView.swift in Sources */,
+				D5D2934E9F0458F23F4E5747 /* SyncService.swift in Sources */,
 				209E6C816C56E804E2F6634A /* Theme.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
@@ -378,6 +413,7 @@
 		};
 		50F20902425A88738D8B2E0C /* Release */ = {
 			isa = XCBuildConfiguration;
+			baseConfigurationReference = 4D6E72BA2E082DE3127FAFCF /* Backend.xcconfig */;
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
@@ -395,6 +431,7 @@
 		};
 		5AD82EBA82EE8326DC1A9975 /* Debug */ = {
 			isa = XCBuildConfiguration;
+			baseConfigurationReference = 4D6E72BA2E082DE3127FAFCF /* Backend.xcconfig */;
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
@@ -517,6 +554,25 @@
 			defaultConfigurationName = Debug;
 		};
 /* End XCConfigurationList section */
+
+/* Begin XCRemoteSwiftPackageReference section */
+		5530FAB97AC38416A9C46197 /* XCRemoteSwiftPackageReference "supabase-swift" */ = {
+			isa = XCRemoteSwiftPackageReference;
+			repositoryURL = "https://github.com/supabase/supabase-swift";
+			requirement = {
+				kind = upToNextMajorVersion;
+				minimumVersion = 2.55.0;
+			};
+		};
+/* End XCRemoteSwiftPackageReference section */
+
+/* Begin XCSwiftPackageProductDependency section */
+		66364CB74A7C0D5DA7F2FCED /* Supabase */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 5530FAB97AC38416A9C46197 /* XCRemoteSwiftPackageReference "supabase-swift" */;
+			productName = Supabase;
+		};
+/* End XCSwiftPackageProductDependency section */
 	};
 	rootObject = EA4E037CB76E9600845D4C7D /* Project object */;
 }

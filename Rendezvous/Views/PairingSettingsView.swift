@@ -16,10 +16,21 @@ struct PairingSettingsView: View {
                             .foregroundColor(Theme.waypoint)
                     }
                     HStack {
+                        Text("You")
+                        Spacer()
+                        Text(appState.myName)
+                    }
+                    HStack {
                         Text("Partner")
                         Spacer()
                         Text(appState.partner.name)
                             .foregroundColor(Theme.partner)
+                    }
+                    HStack {
+                        Text("Mode")
+                        Spacer()
+                        Text(appState.isLive ? "Live sync" : "Demo (simulated partner)")
+                            .foregroundColor(.secondary)
                     }
                 }
 
@@ -28,7 +39,7 @@ struct PairingSettingsView: View {
                         .onChange(of: appState.isSharingMyLocation) { _, enabled in
                             locationManager.enableBackgroundSharing(enabled)
                         }
-                    Text("When enabled, your partner sees your live blip on the minimap. Toggle off anytime for privacy.")
+                    Text("Live location sharing between phones is coming next. For now your partner's blip on the radar is simulated.")
                         .font(.caption)
                         .foregroundColor(.secondary)
                 }

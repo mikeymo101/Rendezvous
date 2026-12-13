@@ -1,0 +1,5 @@
+// Backend the app talks to. These defaults are the local dev stack from `supabase start`
+// (well-known demo key, not a secret). For the hosted project, swap in its URL and anon key.
+// `$()` breaks up `//`, which xcconfig would otherwise read as a comment.
+SUPABASE_URL = http:/$()/127.0.0.1:55321
+SUPABASE_ANON_KEY = eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZS1kZW1vIiwicm9sZSI6ImFub24iLCJleHAiOjE5ODM4MTI5OTZ9.CRXP1A7WOeoJeXxjNni43kdQwgnWNReilDMblYTn_I0

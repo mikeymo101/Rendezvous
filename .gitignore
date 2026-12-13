@@ -2,3 +2,5 @@ build/
 xcuserdata/
 *.xcuserstate
 .DS_Store
+supabase/.temp/
+supabase/.branches/

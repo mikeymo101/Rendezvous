@@ -4,6 +4,7 @@ import SwiftUI
 struct RendezvousApp: App {
     @StateObject private var appState = AppState()
     @StateObject private var locationManager = LocationManager()
+    @Environment(\.scenePhase) private var scenePhase
 
     init() {
         Notifier.shared.setUp()
@@ -38,6 +39,10 @@ struct RendezvousApp: App {
                 }
                 .onReceive(locationManager.$arrivedMissionID.compactMap { $0 }) { missionID in
                     appState.handleArrival(missionID: missionID)
+                }
+                // The live feed can drop while backgrounded; catch up on anything missed.
+                .onChange(of: scenePhase) { _, phase in
+                    if phase == .active { Task { await appState.refresh() } }
                 }
         }
     }

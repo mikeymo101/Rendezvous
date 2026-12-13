@@ -267,13 +267,15 @@ private struct ObjectiveCard: View {
     let mission: Mission
 
     private var stepColor: Color { mission.pickedUp ? Theme.waypoint : Theme.pickup }
+    /// Live mode only: in the demo you play both sides, so the card keeps the receiver's wording.
+    private var sentByMe: Bool { appState.isLive && mission.sentByMe }
     private var isNew: Bool { Date().timeIntervalSince(mission.createdAt) < 10 * 60 }
     private var initial: String { String(mission.title.first.map { String($0) } ?? "R").uppercased() }
 
     var body: some View {
         VStack(alignment: .leading, spacing: 8) {
             HStack {
-                Text("\(appState.partner.name.uppercased())'S MISSION")
+                Text(sentByMe ? "SENT TO \(appState.partner.name.uppercased())" : "\(appState.partner.name.uppercased())'S MISSION")
                     .font(.system(size: 10, weight: .bold, design: .monospaced))
                     .foregroundColor(Theme.cardPink)
                 Spacer()
@@ -313,7 +315,7 @@ private struct ObjectiveCard: View {
                     .foregroundColor(Theme.cardPink)
                     .bold()
                 Image(systemName: "heart.fill").foregroundColor(Theme.cardPink)
-                Text(mission.directRewardText.map { "· \($0)" } ?? "· \(appState.partner.name) will appreciate this")
+                Text(mission.directRewardText.map { "· \($0)" } ?? (sentByMe ? "· paid on your approval" : "· \(appState.partner.name) will appreciate this"))
                     .foregroundColor(.white.opacity(0.85))
                     .lineLimit(1)
             }
